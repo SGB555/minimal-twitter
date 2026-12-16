@@ -5,13 +5,32 @@ import { getStorage } from "../utilities/storage";
 
 // Function to change the title notification count
 let nt; // Title Notifications timeout
+let titleObserver;
+let titleRunId = 0;
+
+const disconnectTitleObserver = () => {
+  if (titleObserver) {
+    titleObserver.disconnect();
+    titleObserver = undefined;
+  }
+};
+
 export const changeTitleNotifications = (tf) => {
+  const runId = ++titleRunId;
+
   const run = async () => {
     let setting = tf;
 
     if (!tf) {
       setting = await getStorage(KeyTitleNotifications);
+      if (runId !== titleRunId) return;
     }
+
+    // X's rewritten web app restores the notification count in document.title after
+    // the extension removes it, so rewriting the title there would create an endless
+    // mutation loop. Leave the tab title untouched on the rewritten app for now:
+    // https://github.com/typefully/minimal-twitter/issues/271
+    const isNewApp = document.documentElement.matches(selectors.newApp.root);
 
     // X's rewritten web app only has <link rel="icon">, so the favicon may be missing:
     // https://github.com/typefully/minimal-twitter/issues/267
@@ -20,12 +39,14 @@ export const changeTitleNotifications = (tf) => {
     if (setting === "on") {
       favicon?.setAttribute("href", favicon.href.replace("twitter.ico", "twitter-pip.2.ico"));
     } else {
-      if (document.title.charAt(0) === "(") {
-        document.title = document.title.split(" ").slice(1).join(" ");
-      }
+      if (!isNewApp) {
+        if (document.title.charAt(0) === "(") {
+          document.title = document.title.split(" ").slice(1).join(" ");
+        }
 
-      if (document.title.charAt(0) === "(") {
-        document.title = document.title.split(" ").slice(1).join(" ");
+        if (document.title.charAt(0) === "(") {
+          document.title = document.title.split(" ").slice(1).join(" ");
+        }
       }
 
       clearTimeout(nt);
@@ -33,17 +54,23 @@ export const changeTitleNotifications = (tf) => {
         favicon?.setAttribute("href", favicon.href.replace("-pip.2", ""));
       });
     }
+
+    return isNewApp;
   };
 
-  run();
+  disconnectTitleObserver();
 
-  const observer = new MutationObserver(() => {
-    run();
+  run().then((isNewApp) => {
+    if (isNewApp || runId !== titleRunId) return;
+
+    const target = document.querySelector("title");
+    if (!target) return;
+
+    titleObserver = new MutationObserver(() => {
+      run();
+    });
+    titleObserver.observe(target, { subtree: true, characterData: true, childList: true });
   });
-  const config = { subtree: true, characterData: true, childList: true };
-  const target = document.querySelector("title");
-
-  if (target) observer.observe(target, config);
 };
 
 // Function to change to Inter Font
