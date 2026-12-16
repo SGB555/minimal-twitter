@@ -4,14 +4,19 @@ import startCase from "lodash.startcase";
 import {
   KeyArticlesButton,
   KeyBookmarksButton,
+  KeyCallsButton,
   KeyCommunitiesButton,
+  KeyCreatorStudioButton,
   KeyExploreButton,
+  KeyFollowButton,
   KeyGrokButton,
   KeyHideGrokDrawer,
   KeyHomeButton,
   KeyJobsButton,
   KeyListsButton,
   KeyMessagesButton,
+  KeyMoneyButton,
+  KeyMoreButton,
   KeyNavigationButtonsLabels,
   KeyNavigationCenter,
   KeyNotificationsButton,
@@ -200,6 +205,58 @@ const Jobs = () => (
   </IconButton>
 );
 
+const Follow = () => (
+  <IconButton storageKey={KeyFollowButton} label="Follow">
+    <path className="fill-current" d="M12 12.25q1.85.02 3.43.77l-.86 1.8A6 6 0 0 0 6 20h7v2.01H4v-1.75a8 8 0 0 1 8-8M20 17h3v2h-3v3h-2v-3h-3v-2h3v-3h2z" />
+    <path className="fill-current" fillRule="evenodd" clipRule="evenodd" d="M12 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9m0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5" />
+  </IconButton>
+);
+
+const Calls = () => (
+  <IconButton storageKey={KeyCallsButton} label="Calls">
+    <path
+      className="fill-current"
+      d="M3 6.42A3.4 3.4 0 0 1 6.42 3h3.2l2.6 5.2-1.53 1.52a7 7 0 0 0 3.58 3.59l1.53-1.53 5.2 2.6v3.2A3.4 3.4 0 0 1 17.58 21 14.6 14.6 0 0 1 3 6.42m2 0C5 13.37 10.63 19 17.58 19c.78 0 1.42-.64 1.42-1.42v-1.96l-2.8-1.4-1 .99-.46.46-.61-.24a9.3 9.3 0 0 1-5.56-5.56l-.24-.61.46-.47 1-.99L8.38 5H6.41C5.64 5 5 5.64 5 6.42"
+    />
+  </IconButton>
+);
+
+const Money = () => (
+  <IconButton storageKey={KeyMoneyButton} label="Money">
+    <path
+      className="fill-current"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M16.16 3.55h4.12l-1.93 6.42a5.94 5.94 0 0 1-3.85 10.48h-.22l-.5 2.5H7.34l.5-2.5H3.23l2.03-6.78A5.95 5.95 0 0 1 9.5 3.55h.22l.5-2.5h6.44zm-4.88 1.9H9.5a4.05 4.05 0 1 0 0 8.1h5a.95.95 0 0 1 0 1.9H6.7l-.92 3.1h4.38l-.5 2.5h2.56l.5-2.5h1.78a4.05 4.05 0 1 0 0 8.1h-5a.95.95 0 0 1 0-1.9h7.3l.92-3.1h-3.88l.5-2.5h-2.56z"
+    />
+  </IconButton>
+);
+
+const CreatorStudio = () => (
+  <IconButton storageKey={KeyCreatorStudioButton} label="Creator Studio">
+    <path
+      className="fill-current"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M21 5.61a10 10 0 0 1-3 7.14v4a4 4 0 0 1-1.17 2.84l-4.27 4.26-1.93-5.81-4.67-4.67-5.81-1.93 4.27-4.27A4 4 0 0 1 7.24 6h4.01a10 10 0 0 1 7.14-3H21zM12.65 17.8l.79 2.36 1.98-1.98a2 2 0 0 0 .58-1.41v-2.12zM18.4 5a8 8 0 0 0-5.82 2.52L7.9 12.48l3.63 3.63 4.97-4.67A8 8 0 0 0 19 5.6V5zM7.24 8a2 2 0 0 0-1.41.59l-1.98 1.97 2.36.79L9.36 8z"
+    />
+    <path
+      className="fill-current"
+      d="M5.47 16.24v.02l-.02.06a13 13 0 0 0-.21 1.1q-.12.67-.2 1.53a19 19 0 0 0 2.64-.4l.06-.02h.01l.5 1.94H8.2l-.07.03a15 15 0 0 1-1.22.24c-.78.13-1.84.26-2.92.26H3v-1a18 18 0 0 1 .52-4.21v-.03z"
+    />
+  </IconButton>
+);
+
+const More = () => (
+  <IconButton storageKey={KeyMoreButton} label="More">
+    <path
+      className="fill-current"
+      d="M8 10.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m4 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5"
+    />
+    <path className="fill-current" fillRule="evenodd" clipRule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16" />
+  </IconButton>
+);
+
 const NavigationSection = () => {
   return (
     <section className="flex flex-col gap-y-2">
@@ -222,6 +279,11 @@ const NavigationSection = () => {
             <VerifiedOrgs />
             <TypefullyGrow />
             <Profile />
+            <Follow />
+            <Calls />
+            <Money />
+            <CreatorStudio />
+            <More />
           </div>
           <div className="flex flex-col gap-y-4">
             <Separator />

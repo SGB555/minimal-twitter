@@ -397,7 +397,12 @@ html[data-app-version]:has(style#mt-style-topics) [data-rail-overflow] nav > a[h
 html[data-app-version]:has(style#mt-style-lists) [data-rail-overflow] nav > a[href*="lists"]:not(:has(svg[data-icon="icon-person"])),
 html[data-app-version]:has(style#mt-style-verifiedOrgs) [data-rail-overflow] nav > a[href*="verified-orgs"]:not(:has(svg[data-icon="icon-person"])),
 html[data-app-version]:has(style#mt-style-profile) [data-rail-overflow] nav > a:has(svg[data-icon="icon-person"]),
-html[data-app-version]:has(style#mt-style-analytics) [data-rail-overflow] nav > .mt-sidebar-button[data-mt-name="Analytics"] {
+html[data-app-version]:has(style#mt-style-analytics) [data-rail-overflow] nav > .mt-sidebar-button[data-mt-name="Analytics"],
+html[data-app-version]:has(style#mt-style-follow) [data-rail-overflow] nav > a[href="/i/connect_people"],
+html[data-app-version]:has(style#mt-style-calls) [data-rail-overflow] nav > a[href="/i/calls"],
+html[data-app-version]:has(style#mt-style-money) [data-rail-overflow] nav > a[href="/i/money"],
+html[data-app-version]:has(style#mt-style-creatorStudio) [data-rail-overflow] nav > a[href*="/creators/studio"],
+html[data-app-version]:has(style#mt-style-more) [data-rail-overflow] nav > button:has(svg[data-icon="icon-more-dots-hor-circle"]) {
   display: none;
 }
 

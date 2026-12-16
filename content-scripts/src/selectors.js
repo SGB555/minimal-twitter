@@ -25,6 +25,11 @@ selectors.sidebarLinks = {
   verifiedOrgs: `${selectors.leftSidebar} a[href*="verified-orgs"][role="link"][aria-label]`,
   analytics: `${selectors.leftSidebar} .mt-sidebar-button[aria-label="Analytics"]`,
   grok: `${selectors.leftSidebar} a[href*="grok"][role="link"][aria-label]`,
+  follow: `${selectors.leftSidebar} :is([data-testid="AppTabBar_Follow_Link"], a[href="/i/connect_people"])`,
+  calls: `${selectors.leftSidebar} :is([data-testid="AppTabBar_Calls_Link"], a[href="/i/calls"])`,
+  money: `${selectors.leftSidebar} a[href="/i/money"]`,
+  creatorStudio: `${selectors.leftSidebar} a[href*="/creators/studio"]`,
+  more: `${selectors.leftSidebar} [data-testid="AppTabBar_More_Menu"]`,
 };
 selectors.accountSwitcherButton = `[data-testid="SideNav_AccountSwitcher_Button"]`;
 selectors.leftSidebarLabel = `${selectors.leftSidebarLinks} > * > div > div + div:last-child`;

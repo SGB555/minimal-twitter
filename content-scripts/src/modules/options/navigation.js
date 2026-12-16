@@ -42,6 +42,11 @@ export const changeTopicsButton = (state) => changeSidebarSetting("topics", stat
 export const changeCommunitiesButton = (state) => changeSidebarSetting("communities", state, addCommunitiesButton);
 export const changeListsButton = (state) => changeSidebarSetting("lists", state, addListsButton);
 export const changeAnalyticsButton = (state) => changeSidebarSetting("analytics", state, addAnalyticsButton);
+export const changeFollowButton = (state) => changeSidebarSetting("follow", state);
+export const changeCallsButton = (state) => changeSidebarSetting("calls", state);
+export const changeMoneyButton = (state) => changeSidebarSetting("money", state);
+export const changeCreatorStudioButton = (state) => changeSidebarSetting("creatorStudio", state);
+export const changeMoreButton = (state) => changeSidebarSetting("more", state);
 
 let tm1;
 export const addXPremiumButton = () => {

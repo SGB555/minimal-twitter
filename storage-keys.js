@@ -22,6 +22,11 @@ export const KeyBookmarksButton = "bookmarksButton";
 export const KeyJobsButton = "jobsButton";
 export const KeyArticlesButton = "articles";
 export const KeyProfileButton = "profileButton";
+export const KeyFollowButton = "followButton";
+export const KeyCallsButton = "callsButton";
+export const KeyMoneyButton = "moneyButton";
+export const KeyCreatorStudioButton = "creatorStudioButton";
+export const KeyMoreButton = "moreButton";
 export const KeyNavigationButtonsLabels = "navigationButtonsLabels";
 export const KeyNavigationCenter = "navigationCenter";
 export const KeyUnreadCountBadge = "unreadCountBadge";
@@ -93,6 +98,11 @@ export const allSettingsKeys = [
   KeyVerifiedOrgsButton,
   KeyTypefullyGrowTab,
   KeyProfileButton,
+  KeyFollowButton,
+  KeyCallsButton,
+  KeyMoneyButton,
+  KeyCreatorStudioButton,
+  KeyMoreButton,
 
   // Advanced Features
   KeyCustomCss,
@@ -152,6 +162,11 @@ export const defaultPreferences = {
   [KeyVerifiedOrgsButton]: "off",
   [KeyTypefullyGrowTab]: "on",
   [KeyProfileButton]: "on",
+  [KeyFollowButton]: "on",
+  [KeyCallsButton]: "on",
+  [KeyMoneyButton]: "on",
+  [KeyCreatorStudioButton]: "on",
+  [KeyMoreButton]: "on",
 
   // Advanced Features
   [KeyCustomCss]: "",
